@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>로또 예상 번호 분석기</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Using Google Fonts for a premium look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&family=Noto+Sans+KR:wght@300;500;700&display=swap"
+        <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&family=Noto+Sans+KR:wght@300;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0f172a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="LottoAI">
+
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>Lotto AI Analyst</h1>
+            <p>프리미엄 로또 번호 예측 시스템</p>
+        </header>
+
+        <main class="content-area">
+            <!-- Algorithm Selection -->
+            <section class="algorithm-selector card">
+                <h2>분석 알고리즘 선택</h2>
+                <div class="toggle-group">
+                    <input type="radio" id="algo-trend" name="algorithm" value="trend" checked>
+                    <label for="algo-trend" class="toggle-btn">
+                        <span class="icon">📈</span>
+                        <span class="label">추세 분석</span>
+                        <span class="desc">최근 100회 기반</span>
+                    </label>
+
+                    <input type="radio" id="algo-uniform" name="algorithm" value="uniform">
+                    <label for="algo-uniform" class="toggle-btn">
+                        <span class="icon">⚖️</span>
+                        <span class="label">균등 분포</span>
+                        <span class="desc">미출현 번호 위주</span>
+                    </label>
+
+                    <input type="radio" id="algo-pattern" name="algorithm" value="pattern">
+                    <label for="algo-pattern" class="toggle-btn">
+                        <span class="icon">🧩</span>
+                        <span class="label">패턴 분석</span>
+                        <span class="desc">합계/홀짝 밸런스</span>
+                    </label>
+                </div>
+            </section>
+
+            <!-- Prediction Result -->
+            <section class="prediction-area card">
+                <h2>생성된 예측 번호</h2>
+                <div id="prediction-result" class="numbers-container">
+                    <div class="placeholder-text">분석 버튼을 눌러 번호를 생성하세요</div>
+                </div>
+                <button id="generate-btn" class="primary-btn">번호 생성하기 ✨</button>
+            </section>
+
+            <!-- Generation History -->
+            <section class="card" id="gen-history-section" style="display:none;">
+                <h2>최근 생성 기록</h2>
+                <div class="history-list-container">
+                    <ul id="gen-history-list" class="history-list">
+                        <!-- Generated items -->
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Input & Recent History -->
+            <section class="history-area card">
+                <div class="section-header">
+                    <h2>당첨 번호 데이터</h2>
+                    <button id="add-modal-btn" class="text-btn">+ 최신 회차 추가</button>
+                </div>
+                <div class="history-list-container">
+                    <ul id="history-list" class="history-list">
+                        <!-- Items will be populated by JS -->
+                    </ul>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Add New Round Modal -->
+    <div id="add-modal" class="modal hidden">
+        <div class="modal-content">
+            <h3>최신 회차 추가</h3>
+            <div class="input-group">
+                <label>회차</label>
+                <input type="number" id="input-round" placeholder="예: 1100">
+            </div>
+            <div class="input-group">
+                <label>당첨 번호 (6개)</label>
+                <div class="ball-inputs">
+                    <input type="number" class="ball-input" maxlength="2">
+                    <input type="number" class="ball-input" maxlength="2">
+                    <input type="number" class="ball-input" maxlength="2">
+                    <input type="number" class="ball-input" maxlength="2">
+                    <input type="number" class="ball-input" maxlength="2">
+                    <input type="number" class="ball-input" maxlength="2">
+                </div>
+            </div>
+            <div class="input-group">
+                <label>보너스 번호</label>
+                <input type="number" id="input-bonus" class="ball-input bonus-input" maxlength="2">
+            </div>
+            <div class="modal-actions">
+                <button id="cancel-add" class="secondary-btn">취소</button>
+                <button id="confirm-add" class="primary-btn">저장</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="lotto_data.js"></script>
+    <script src="script.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./service-worker.js')
+                    .then(reg => console.log('Service Worker Registered!', reg))
+                    .catch(err => console.log('SW Registration Failed', err));
+            });
+        }
+    </script>
+</body>
+
+</html>
